@@ -12,9 +12,13 @@
         body { font-family: 'Inter', system-ui, sans-serif; }
         .heading-font { font-family: 'Space Grotesk', sans-serif; }
 
-        @keyframes moveRight {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(420px); }
+        .pulse-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; }
         }
     </style>
 </head>
@@ -48,7 +52,7 @@
     <!-- HERO -->
     <section class="pt-32 pb-20 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
+            <div class="text-center mb-12">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-400/10 border border-teal-400/25 text-teal-400 text-xs font-mono tracking-widest mb-8">
                     <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
                     INFRASTRUCTURE LAYER • REALAiiD ECOSYSTEM
@@ -64,24 +68,14 @@
                 </p>
             </div>
 
-            <!-- Visual Simulation -->
-            <div class="max-w-4xl mx-auto relative">
-                <div class="border border-teal-400/20 rounded-3xl bg-zinc-900/60 p-6 md:p-8 backdrop-blur">
-                    <div class="h-72 md:h-80 border-2 border-dashed border-teal-400/40 rounded-2xl relative overflow-hidden bg-zinc-950/50">
-                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-teal-400/5 to-transparent"></div>
-                        <div class="absolute top-1/3 left-0 right-0 h-1.5 bg-teal-400/25"></div>
-                        <div class="absolute bottom-1/3 left-0 right-0 h-1.5 bg-teal-400/25"></div>
-                        
-                        <div class="absolute top-1/3 left-8 w-7 h-7 bg-teal-400 rounded-full flex items-center justify-center text-sm shadow-lg shadow-teal-400/30 animate-[moveRight_5s_linear_infinite]">🤖</div>
-                        <div class="absolute bottom-1/3 left-20 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center text-xs shadow-lg shadow-cyan-400/30 animate-[moveRight_3.8s_linear_infinite]">📦</div>
-                        
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <span class="text-xs md:text-sm font-mono tracking-[0.2em] text-teal-400/60 uppercase">
-                                High-Speed Autonomous Corridor
-                            </span>
-                        </div>
-                    </div>
+            <!-- 1. HERO CORRIDOR IMAGE -->
+            <div class="max-w-6xl mx-auto">
+                <div class="rounded-3xl overflow-hidden border border-teal-400/30 bg-zinc-900 shadow-2xl">
+                    <img src="terra-avw-corridor.png" alt="Elevated High-Speed Autonomous Corridor separated from pedestrian walkways" class="w-full h-full object-cover">
                 </div>
+                <p class="text-center text-xs font-mono tracking-widest text-zinc-400 mt-4">
+                    FIG 01 • ELEVATED HIGH-SPEED AUTONOMOUS CORRIDOR • SEPARATED FROM PEDESTRIAN PATHWAYS
+                </p>
             </div>
         </div>
     </section>
@@ -180,15 +174,40 @@
         </div>
     </section>
 
-    <!-- HOW AVWs INTERCONNECT WITH TERRA -->
+    <!-- 2. SPATIAL BASELINE: TERRA GEO LAYER MAP -->
+    <section id="geo-layer-map" class="py-20 bg-zinc-900/40 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="text-xs font-mono tracking-widest text-teal-400 mb-3">SPATIAL BASELINE • LIVE DIGITAL TWIN</div>
+                <h2 class="heading-font text-4xl font-semibold tracking-tight mb-4">Mapped on the Terra Geo Layer</h2>
+                <p class="text-zinc-400 text-lg leading-relaxed">
+                    Every Autonomous Zone, transit corridor, public/private node, and passive RF/acoustic baseline mesh is indexed onto a privacy-preserving regional grid with zero personal street addresses.
+                </p>
+            </div>
+
+            <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+                <img src="terra-geo-layer-map.png" alt="Terra Geo Layer regional spatial mesh showing Autonomous Zones, Ways, nodes, and passive baseline mesh" class="w-full h-full object-cover">
+            </div>
+            <p class="text-center text-xs font-mono tracking-widest text-zinc-400 mt-4">
+                FIG 02 • REGIONAL SPATIAL MESH • AUTONOMOUS ZONES, WAYS, PUBLIC/PRIVATE NODES & PASSIVE BASELINES
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. HOW AVWs INTERCONNECT WITH TERRA -->
     <section id="interconnections" class="py-20 bg-zinc-900/60 border-t border-zinc-800">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-14">
+            <div class="text-center max-w-3xl mx-auto mb-12">
                 <div class="text-xs font-mono tracking-widest text-teal-400 mb-3">UNIFIED ECOSYSTEM</div>
                 <h2 class="heading-font text-4xl font-semibold tracking-tight mb-4">How AVWs Connect to Terra</h2>
                 <p class="text-zinc-400 text-lg leading-relaxed">
                     Autonomous Zones & Ways do not operate in isolation. Every corridor links directly into Terra’s spatial, identity, monitoring, and review layers.
                 </p>
+            </div>
+
+            <!-- INTERCONNECTION DIAGRAM IMAGE -->
+            <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl mb-12">
+                <img src="terra-avw-interconnection.png" alt="Terra Ecosystem Interconnection diagram for Autonomous Zones and Ways" class="w-full h-full object-cover">
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -264,15 +283,20 @@
         </div>
     </section>
 
-    <!-- ROADMAP -->
+    <!-- 4. ROADMAP WITH IMAGE -->
     <section class="py-24">
-        <div class="max-w-4xl mx-auto px-6">
-            <div class="text-center mb-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-14">
                 <h2 class="heading-font text-4xl font-semibold tracking-tight mb-4">Implementation Path</h2>
                 <p class="text-zinc-400">A phased approach from foundation to societal fabric.</p>
             </div>
 
-            <div class="space-y-0 relative">
+            <!-- ROADMAP IMAGE -->
+            <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl mb-14">
+                <img src="terra-avw-roadmap.png" alt="Autonomous Zones and Ways Implementation Pathway Phase 0 to Phase 3" class="w-full h-full object-cover">
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-0 relative">
                 <div class="absolute left-[19px] top-3 bottom-3 w-px bg-zinc-800"></div>
 
                 <div class="relative flex gap-8 pb-12">

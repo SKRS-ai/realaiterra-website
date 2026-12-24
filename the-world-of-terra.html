@@ -3,164 +3,420 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The World of Terra — Living Digital Twin</title>
+    <title>The World of Terra & Autonomous Zones (AVWs) — Terra</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
         
         body { font-family: 'Inter', system-ui, sans-serif; }
         .heading-font { font-family: 'Space Grotesk', sans-serif; }
 
-        .globe-container {
-            animation: rotateGlobe 60s linear infinite;
+        .globe-pulse {
+            animation: globePulse 4s ease-in-out infinite;
         }
 
-        @keyframes rotateGlobe {
-            from { transform: rotateY(0deg); }
-            to { transform: rotateY(360deg); }
+        @keyframes globePulse {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
         }
 
-        .pulse-node {
-            animation: nodePulse 3s ease-in-out infinite;
-        }
-
-        @keyframes nodePulse {
-            0%, 100% { opacity: 0.7; }
-            50% { opacity: 1; }
+        @keyframes moveRight {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(420px); }
         }
     </style>
 </head>
-<body class="bg-zinc-950 text-white">
+<body class="bg-zinc-950 text-white antialiased">
+
     <!-- NAV -->
-    <nav class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-lg fixed w-full z-50">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-            <div class="flex items-center gap-3">
+    <nav class="border-b border-zinc-800 bg-zinc-950/85 backdrop-blur-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center text-xl font-bold">🌍</div>
                 <span class="heading-font text-2xl font-semibold tracking-tighter">TERRA</span>
-            </div>
+            </a>
             
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
                 <a href="index.html" class="hover:text-teal-400 transition-colors">Home</a>
                 <a href="the-world-of-terra.html" class="text-teal-400">The World</a>
-                <a href="autonomous-zones-and-ways.html" class="hover:text-teal-400 transition-colors">Autonomous Zones</a>
+                <a href="#avw-infrastructure" class="hover:text-teal-400 transition-colors">Autonomous Zones</a>
                 <a href="technology-and-visualization.html" class="hover:text-teal-400 transition-colors">Technology</a>
                 <a href="security-and-sovereignty.html" class="hover:text-teal-400 transition-colors">Security</a>
                 <a href="aether-guard.html" class="hover:text-teal-400 transition-colors">Aether Guard</a>
             </div>
             
             <div class="flex items-center gap-4">
-                <a href="join-realaid.html" class="px-6 py-2.5 bg-white text-zinc-900 rounded-full font-semibold hover:bg-teal-400 hover:text-white transition-all">
+                <a href="join-realaid.html" class="px-5 py-2 bg-white text-zinc-900 rounded-full text-sm font-semibold hover:bg-teal-400 hover:text-zinc-950 transition-all">
                     Claim Identity
                 </a>
             </div>
         </div>
     </nav>
 
-    <!-- HERO -->
-    <section class="pt-24 pb-16 bg-gradient-to-b from-zinc-950 to-zinc-900">
+    <!-- HERO: THE WORLD OF TERRA -->
+    <section class="pt-32 pb-16 bg-gradient-to-b from-zinc-950 via-zinc-900/80 to-zinc-950">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-400/10 border border-teal-400/30 text-teal-400 text-xs font-mono tracking-widest mb-6">
+                <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                LIVE GRID-PULSE • VERIFIED AUTONOMOUS NODES • REALAiiD ECOSYSTEM
+            </div>
+            <h1 class="heading-font text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tighter mb-6 leading-tight">
+                The World of Terra
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-teal-400/90 max-w-3xl mx-auto leading-relaxed mb-4">
+                A living, real-time Autonomy-Oriented Digital Twin of Earth — powered by dedicated Autonomous Zones & Ways (AVWs).
+            </p>
+            <p class="text-zinc-400 max-w-2xl mx-auto">
+                Where physical spaces, invisible airborne signals, verified identity, and dedicated robot corridors converge on a single transparent baseline.
+            </p>
+        </div>
+    </section>
+
+    <!-- VISUAL GLOBE -->
+    <section class="py-10">
+        <div class="max-w-md mx-auto text-center px-6">
+            <div class="relative w-52 h-52 mx-auto">
+                <div class="absolute inset-0 border-8 border-teal-400/30 rounded-full globe-pulse"></div>
+                <div class="absolute inset-7 border-4 border-cyan-400/40 rounded-full"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-7xl">🌍</div>
+            </div>
+            <div class="text-xs font-mono tracking-widest text-teal-400 mt-6">
+                GEO LAYER • REAL-TIME TELEMETRY • PRIVACY-FIRST
+            </div>
+        </div>
+    </section>
+
+    <!-- OVERVIEW: WHAT IS TERRA -->
+    <section class="py-20">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h1 class="heading-font text-6xl md:text-7xl font-semibold tracking-tighter mb-6">
-                    The World of <span class="text-teal-400">Terra</span>
-                </h1>
-                <p class="text-xl text-zinc-400 max-w-2xl mx-auto">
-                    A living, real-time Autonomy-Oriented Digital Twin of Earth — where the physical and digital converge.
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+                <div class="space-y-6">
+                    <div class="text-xs font-mono tracking-widest text-teal-400">OVERVIEW</div>
+                    <h2 class="heading-font text-4xl font-semibold tracking-tight">What is Terra?</h2>
+                    <p class="text-lg text-zinc-300 leading-relaxed">
+                        Terra is a living digital twin of our physical Earth — a synchronized geospatial overlay designed to make invisible infrastructure, signals, and autonomous systems visible and auditable.
+                    </p>
+                    <p class="text-zinc-400 leading-relaxed">
+                        It brings together passive environmental baselines (RF and acoustic telemetry), verified robots, drones, and vehicles, and structured identity logs. Through Terra, people (via <strong class="text-zinc-200">REALAiiD</strong>) and autonomous machines operate in a shared, transparent environment built on proof rather than guesswork.
+                    </p>
+                </div>
+
+                <div class="space-y-5">
+                    <div class="flex gap-5 bg-zinc-900/70 border border-zinc-800 hover:border-teal-400/40 transition-all rounded-2xl p-6">
+                        <span class="text-3xl shrink-0">🌐</span>
+                        <div>
+                            <strong class="text-white text-lg">Real-Time Spatial Activity</strong>
+                            <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                                View the digital counterpart of any mapped zone — public vs. private infrastructure nodes, passive baseline patterns, and verified autonomous traffic — without exposing personal street addresses.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-5 bg-zinc-900/70 border border-zinc-800 hover:border-teal-400/40 transition-all rounded-2xl p-6">
+                        <span class="text-3xl shrink-0">🔄</span>
+                        <div>
+                            <strong class="text-white text-lg">Autonomous Zones & Ways (AVWs)</strong>
+                            <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                                Dedicated physical and digital corridors where verified robots and carriers operate cleanly apart from human traffic under shared Geo Layer rules.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE COMPONENTS -->
+    <section class="py-20 bg-zinc-900/60 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="text-xs font-mono tracking-widest text-teal-400 mb-3">ECOSYSTEM PILLARS</div>
+                <h2 class="heading-font text-4xl md:text-5xl font-semibold tracking-tight mb-4">
+                    Core Components of Terra
+                </h2>
+                <p class="text-zinc-400 text-lg leading-relaxed">
+                    Every layer connects on a unified UTC timeline so environments, machines, and human observations stay aligned and verifiable.
                 </p>
             </div>
 
-            <!-- Interactive Globe Visualization -->
-            <div class="relative mx-auto max-w-2xl mb-20">
-                <div class="aspect-square rounded-[4rem] border border-teal-400/30 bg-zinc-900/50 backdrop-blur-xl flex items-center justify-center overflow-hidden relative">
-                    <div class="globe-container w-96 h-96 rounded-full border-8 border-teal-400/40 relative shadow-2xl shadow-teal-500/30">
-                        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-teal-400/20 via-cyan-400/10 to-transparent flex items-center justify-center">
-                            <div class="text-[180px] opacity-80">🌍</div>
-                        </div>
-                        <!-- Pulsing Nodes -->
-                        <div class="absolute top-12 left-20 w-5 h-5 bg-teal-400 rounded-full pulse-node"></div>
-                        <div class="absolute top-32 right-16 w-4 h-4 bg-cyan-400 rounded-full pulse-node" style="animation-delay: 0.8s"></div>
-                        <div class="absolute bottom-20 left-28 w-6 h-6 bg-emerald-400 rounded-full pulse-node" style="animation-delay: 1.5s"></div>
-                        <div class="absolute bottom-32 right-32 w-5 h-5 bg-teal-400 rounded-full pulse-node" style="animation-delay: 2.2s"></div>
-                    </div>
-                    <div class="absolute -inset-8 border border-teal-400/20 rounded-[5rem] animate-[spin_80s_linear_infinite]"></div>
-                </div>
-                <div class="text-center text-xs tracking-widest text-teal-400 mt-4 font-mono">LIVE GRID-PULSE • REAL-TIME AUTONOMOUS NODES</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CORE EXPLANATION -->
-    <section class="py-20 border-t border-zinc-800">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-16">
-                <div>
-                    <h2 class="heading-font text-5xl font-semibold tracking-tight mb-8">What is Terra?</h2>
-                    <div class="space-y-6 text-lg text-zinc-300">
-                        <p>
-                            Terra is the living digital twin of our physical Earth — a real-time, synchronized overlay that makes the invisible visible.
-                        </p>
-                        <p>
-                            It reveals electromagnetic frequencies, autonomous robots, drones, vehicles, sensors, and data flows that power modern civilization.
-                        </p>
-                        <p>
-                            Through Terra, Digital Humans (via REALAiiD) and autonomous machines meet in a shared, sovereign environment.
-                        </p>
-                    </div>
-                </div>
-                <div class="space-y-8">
-                    <div class="bg-zinc-900 border border-teal-400/20 rounded-3xl p-8">
-                        <h3 class="text-teal-400 text-xl font-semibold mb-4">🌐 Real-Time Activity</h3>
-                        <p class="text-zinc-400">Walk any street in the physical world and see its digital counterpart — active nodes, frequency patterns, and autonomous traffic.</p>
-                    </div>
-                    <div class="bg-zinc-900 border border-teal-400/20 rounded-3xl p-8">
-                        <h3 class="text-teal-400 text-xl font-semibold mb-4">🔄 Autonomous Zones</h3>
-                        <p class="text-zinc-400">Dedicated high-speed corridors where robots operate freely and safely, protected from human traffic and harmful frequencies.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- KEY COMPONENTS -->
-    <section class="py-20 bg-zinc-900">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="heading-font text-4xl font-semibold text-center mb-12">Core Components of Terra</h2>
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-zinc-950 border border-zinc-700 rounded-3xl p-8 hover:border-teal-400 transition-colors">
-                    <div class="text-5xl mb-6">📡</div>
-                    <h3 class="text-2xl font-semibold mb-3">Frequency Visualization</h3>
-                    <p class="text-zinc-400">See radio waves, radar, Wi-Fi, and electromagnetic signals rendered as dynamic overlays on the Grid-Pulse globe.</p>
+                <a href="technology-and-visualization.html#geo-layer" class="bg-zinc-950 border border-zinc-800 hover:border-teal-400/50 transition-all rounded-3xl p-8 block">
+                    <div class="text-4xl mb-4">📡</div>
+                    <h3 class="text-2xl font-semibold mb-3 text-teal-400">Frequency & Acoustic Visualization</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Radio waves, ambient sound, and passive baseline telemetry rendered as dynamic overlays on the Geo Layer and Grid-Pulse globe—powered by receive-only sensors such as <strong class="text-zinc-200">TERRA Air</strong>.
+                    </p>
+                </a>
+
+                <a href="#avw-infrastructure" class="bg-zinc-950 border border-zinc-800 hover:border-cyan-400/50 transition-all rounded-3xl p-8 block">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h3 class="text-2xl font-semibold mb-3 text-cyan-400">Autonomous Nodes</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Live operational tracking and vitals monitoring of robots, drones, and vehicles moving across public grids and dedicated <strong class="text-zinc-200">Autonomous Zones & Ways</strong>.
+                    </p>
+                </a>
+
+                <a href="security-and-sovereignty.html" class="bg-zinc-950 border border-zinc-800 hover:border-emerald-400/50 transition-all rounded-3xl p-8 block">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-2xl font-semibold mb-3 text-emerald-400">Verified Security & Trust</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Powered by <strong class="text-zinc-200">RoboSign™</strong> machine identity and <strong class="text-zinc-200">Bio-Sign™</strong> human coupling—supported by <strong class="text-zinc-200">Aether Guard</strong> review and evidence logging.
+                    </p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVW CORRIDOR VISUAL SIMULATION -->
+    <section id="avw-infrastructure" class="py-24 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-400/10 border border-teal-400/25 text-teal-400 text-xs font-mono tracking-widest mb-6">
+                    INFRASTRUCTURE LAYER • AVWs
                 </div>
-                <div class="bg-zinc-950 border border-zinc-700 rounded-3xl p-8 hover:border-teal-400 transition-colors">
-                    <div class="text-5xl mb-6">🤖</div>
-                    <h3 class="text-2xl font-semibold mb-3">Autonomous Nodes</h3>
-                    <p class="text-zinc-400">Live tracking of robots, drones, and vehicles operating in public and dedicated Autonomous Zones.</p>
+                <h2 class="heading-font text-4xl md:text-6xl font-semibold tracking-tighter mb-4">
+                    Autonomous Zones & Ways
+                </h2>
+                <p class="text-lg text-zinc-400 max-w-2xl mx-auto">
+                    Purpose-built “robot highways” that separate autonomous carriers, drones, and machine logistics from human traffic—creating controlled, high-assurance interfaces where both worlds meet.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative mb-20">
+                <div class="border border-teal-400/20 rounded-3xl bg-zinc-900/60 p-6 md:p-8 backdrop-blur">
+                    <div class="h-72 md:h-80 border-2 border-dashed border-teal-400/40 rounded-2xl relative overflow-hidden bg-zinc-950/50">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-teal-400/5 to-transparent"></div>
+                        <div class="absolute top-1/3 left-0 right-0 h-1.5 bg-teal-400/25"></div>
+                        <div class="absolute bottom-1/3 left-0 right-0 h-1.5 bg-teal-400/25"></div>
+                        
+                        <div class="absolute top-1/3 left-8 w-7 h-7 bg-teal-400 rounded-full flex items-center justify-center text-sm shadow-lg shadow-teal-400/30 animate-[moveRight_5s_linear_infinite]">🤖</div>
+                        <div class="absolute bottom-1/3 left-20 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center text-xs shadow-lg shadow-cyan-400/30 animate-[moveRight_3.8s_linear_infinite]">📦</div>
+                        
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="text-xs md:text-sm font-mono tracking-[0.2em] text-teal-400/60 uppercase">
+                                High-Speed Autonomous Corridor
+                            </span>
+                        </div>
+                    </div>
                 </div>
-                <div class="bg-zinc-950 border border-zinc-700 rounded-3xl p-8 hover:border-teal-400 transition-colors">
-                    <div class="text-5xl mb-6">🛡️</div>
-                    <h3 class="text-2xl font-semibold mb-3">Sovereign Security</h3>
-                    <p class="text-zinc-400">Powered by RoboSign identity and Bio-Sign coupling — protected by Aether Guard oversight.</p>
+            </div>
+
+            <!-- AVW Layers & Core Benefits -->
+            <div class="grid lg:grid-cols-12 gap-16 items-start">
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="flex gap-5">
+                        <div class="text-4xl shrink-0">🛣️</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Physical Layer</h3>
+                            <p class="text-zinc-400 leading-relaxed">
+                                Dedicated corridors, elevated or underground tubes, inductive charging strips, multi-modal transfer nodes, and optimized geometry that allows robots to travel at higher densities and speeds without human constraints.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-5">
+                        <div class="text-4xl shrink-0">🔐</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Identity & Digital Layer</h3>
+                            <p class="text-zinc-400 leading-relaxed">
+                                Every unit carries a hardware-bound <strong class="text-zinc-200">RoboSign™</strong> identity. Coupled with <strong class="text-zinc-200">Bio-Sign™</strong> for human authorization, the system creates continuous, auditable machine-to-machine and human-to-machine trust under the <strong class="text-zinc-200">REALAiiD</strong> framework.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-5">
+                        <div class="text-4xl shrink-0">🛡️</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Security & Resilience</h3>
+                            <p class="text-zinc-400 leading-relaxed">
+                                Edge-capable verification, cryptographic audit logs, passive RF/acoustic baseline monitoring via <strong class="text-zinc-200">TERRA Air</strong> receivers, and the ability to operate under degraded or denied connectivity. The environment itself becomes part of the trust fabric.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-zinc-900/80 border border-teal-400/20 rounded-3xl p-8 backdrop-blur">
+                        <h3 class="text-teal-400 text-lg font-semibold mb-6 tracking-wide uppercase">Core Benefits</h3>
+                        <ul class="space-y-5">
+                            <li class="flex gap-4">
+                                <span class="text-teal-400 font-mono text-sm pt-0.5">01</span>
+                                <div>
+                                    <div class="font-medium mb-0.5">Safety by Design</div>
+                                    <div class="text-sm text-zinc-400">Lower human-robot collision risk during early adoption.</div>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-teal-400 font-mono text-sm pt-0.5">02</span>
+                                <div>
+                                    <div class="font-medium mb-0.5">Performance</div>
+                                    <div class="text-sm text-zinc-400">Higher density and speed without human traffic constraints.</div>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-teal-400 font-mono text-sm pt-0.5">03</span>
+                                <div>
+                                    <div class="font-medium mb-0.5">Data Quality</div>
+                                    <div class="text-sm text-zinc-400">Controlled environments generate high-quality training data for perception and coordination models.</div>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-teal-400 font-mono text-sm pt-0.5">04</span>
+                                <div>
+                                    <div class="font-medium mb-0.5">Public Trust</div>
+                                    <div class="text-sm text-zinc-400">People experience reliable service in isolated zones before any full-street integration.</div>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-teal-400 font-mono text-sm pt-0.5">05</span>
+                                <div>
+                                    <div class="font-medium mb-0.5">Scalability</div>
+                                    <div class="text-sm text-zinc-400">Modular design allows pilots to grow into regional networks under a single identity layer.</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CALL TO ACTION -->
-    <section class="py-24 text-center">
-        <div class="max-w-2xl mx-auto px-6">
-            <h2 class="heading-font text-5xl font-semibold mb-6">Ready to Experience Terra?</h2>
-            <p class="text-zinc-400 text-xl mb-10">Claim your sovereign digital identity and step into the living digital twin of Earth.</p>
-            <a href="join-realaid.html" class="inline-flex items-center gap-3 px-10 py-5 bg-teal-400 text-zinc-900 rounded-3xl text-xl font-semibold hover:bg-teal-300 transition-all">
-                Begin Your Second Birth <i class="fas fa-arrow-right"></i>
-            </a>
+    <!-- DESIGN PRINCIPLES -->
+    <section class="py-20 bg-zinc-900/50 border-y border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <h2 class="heading-font text-4xl font-semibold tracking-tight mb-4">Design Principles</h2>
+                <p class="text-zinc-400 max-w-2xl mx-auto">Four foundations that guide every AVW deployment.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7 hover:border-teal-400/30 transition-colors">
+                    <div class="text-3xl mb-4">🔀</div>
+                    <h3 class="text-lg font-semibold mb-2">Separation First</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Humans retain legacy roads. Robots receive dedicated ways. Controlled interfaces are added only after safety and trust are proven.</p>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7 hover:border-teal-400/30 transition-colors">
+                    <div class="text-3xl mb-4">🧩</div>
+                    <h3 class="text-lg font-semibold mb-2">Ecosystem Design</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Not just vehicles. Full stack: perception, energy, communication, identity, and orchestration under the Orbital AII Network.</p>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7 hover:border-teal-400/30 transition-colors">
+                    <div class="text-3xl mb-4">🔑</div>
+                    <h3 class="text-lg font-semibold mb-2">Identity as Foundation</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Every unit carries a hardware-bound RoboSign™ identity for authentication, authorization zones, reputation, and audit logging.</p>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-7 hover:border-teal-400/30 transition-colors">
+                    <div class="text-3xl mb-4">📈</div>
+                    <h3 class="text-lg font-semibold mb-2">Pilot → Scale</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Small townships and industrial parks serve as living laboratories before regional and national expansion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPLEMENTATION ROADMAP -->
+    <section class="py-24">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-4xl font-semibold tracking-tight mb-4">Implementation Path</h2>
+                <p class="text-zinc-400">A phased approach from foundation to societal fabric.</p>
+            </div>
+
+            <div class="space-y-0 relative">
+                <div class="absolute left-[19px] top-3 bottom-3 w-px bg-zinc-800"></div>
+
+                <div class="relative flex gap-8 pb-12">
+                    <div class="w-10 h-10 rounded-full bg-teal-400 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">0</div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Phase 0 — Foundation</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            Refine RoboSign™ for robotics. Define Orbital AII Network APIs, positioning, and orchestration. Build digital-twin simulators. Begin regulatory engagement for pilot zones.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative flex gap-8 pb-12">
+                    <div class="w-10 h-10 rounded-full bg-teal-400/80 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">1</div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Phase 1 — Pilot Township</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            Select or construct a 5–20 km² living laboratory. Deploy core AVZ grid and initial fleet of carriers and delivery units. Launch peer-to-peer delivery MVP. Measure uptime, success rate, energy, and public acceptance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative flex gap-8 pb-12">
+                    <div class="w-10 h-10 rounded-full bg-teal-400/60 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">2</div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Phase 2 — Regional Expansion</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            Connect multiple pilots. Introduce controlled hybrid interfaces. Expand the same identity backbone to construction, logistics, and specialized robots.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative flex gap-8">
+                    <div class="w-10 h-10 rounded-full bg-teal-400/40 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">3</div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Phase 3 — Societal Fabric</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed">
+                            National planning guidelines. Full ecosystem maturity. Robots operate as normalized infrastructure with continuous identity and audit under REALAiiD.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORE LINK STRIP -->
+    <section class="py-16 bg-zinc-900/40 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
+                <a href="technology-and-visualization.html#geo-layer" class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-teal-400/40 transition-all">
+                    <div class="text-xs font-mono text-teal-400 mb-1">SPATIAL LAYER</div>
+                    <strong class="text-white block">Terra Geo Layer →</strong>
+                </a>
+                <a href="technology-and-visualization.html#nodes-robosign" class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-teal-400/40 transition-all">
+                    <div class="text-xs font-mono text-cyan-400 mb-1">IDENTITY & VITALS</div>
+                    <strong class="text-white block">RoboSign™ & Bio-Sign™ →</strong>
+                </a>
+                <a href="security-and-sovereignty.html#terra-air" class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-teal-400/40 transition-all">
+                    <div class="text-xs font-mono text-emerald-400 mb-1">PASSIVE TELEMETRY</div>
+                    <strong class="text-white block">TERRA Air Receivers →</strong>
+                </a>
+                <a href="aether-guard.html" class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-teal-400/40 transition-all">
+                    <div class="text-xs font-mono text-amber-400 mb-1">VERIFICATION</div>
+                    <strong class="text-white block">Aether Guard →</strong>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-zinc-900 border-t border-zinc-800 text-center">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="heading-font text-4xl md:text-5xl font-semibold tracking-tight mb-6">
+                Ready to Experience Terra?
+            </h2>
+            <p class="text-lg text-zinc-400 mb-10 leading-relaxed">
+                Claim your verified digital identity, step into the living digital twin of Earth, and explore the infrastructure built for safe, verified autonomous mobility.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="join-realaid.html" class="inline-flex items-center justify-center gap-3 px-10 py-4 bg-teal-400 text-zinc-950 rounded-2xl text-lg font-semibold hover:bg-teal-300 transition-all">
+                    Begin Your Second Birth <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="technology-and-visualization.html" class="inline-flex items-center justify-center gap-3 px-10 py-4 border border-zinc-700 text-white rounded-2xl text-lg font-medium hover:border-teal-400/50 transition-all">
+                    Explore the Technology
+                </a>
+            </div>
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer class="bg-black border-t border-zinc-800 py-12">
         <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500 text-sm">
-            <p>&copy; 2026 Terra • REALAiiD Ecosystem • All Rights Reserved</p>
+            <p>© 2026 Terra • Solomon Kin, LLC • REALAiiD Ecosystem • All Rights Reserved</p>
         </div>
     </footer>
+
 </body>
 </html>

@@ -11,20 +11,6 @@
         
         body { font-family: 'Inter', system-ui, sans-serif; }
         .heading-font { font-family: 'Space Grotesk', sans-serif; }
-
-        .globe-pulse {
-            animation: globePulse 4s ease-in-out infinite;
-        }
-
-        @keyframes globePulse {
-            0%, 100% { opacity: 0.85; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.03); }
-        }
-
-        @keyframes moveRight {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(420px); }
-        }
     </style>
 </head>
 <body class="bg-zinc-950 text-white antialiased">
@@ -67,30 +53,26 @@
             <p class="text-lg sm:text-xl md:text-2xl text-teal-400/90 max-w-3xl mx-auto leading-relaxed mb-4">
                 A living, real-time Autonomy-Oriented Digital Twin of Earth — powered by dedicated Autonomous Zones & Ways (AVWs).
             </p>
-            <p class="text-zinc-400 max-w-2xl mx-auto">
+            <p class="text-zinc-400 max-w-2xl mx-auto mb-12">
                 Where physical spaces, invisible airborne signals, verified identity, and dedicated robot corridors converge on a single transparent baseline.
             </p>
-        </div>
-    </section>
 
-    <!-- VISUAL GLOBE -->
-    <section class="py-10">
-        <div class="max-w-md mx-auto text-center px-6">
-            <div class="relative w-52 h-52 mx-auto">
-                <div class="absolute inset-0 border-8 border-teal-400/30 rounded-full globe-pulse"></div>
-                <div class="absolute inset-7 border-4 border-cyan-400/40 rounded-full"></div>
-                <div class="absolute inset-0 flex items-center justify-center text-7xl">🌍</div>
-            </div>
-            <div class="text-xs font-mono tracking-widest text-teal-400 mt-6">
-                GEO LAYER • REAL-TIME TELEMETRY • PRIVACY-FIRST
+            <!-- HERO IMAGE: OVERLOOK BRIDGE -->
+            <div class="max-w-6xl mx-auto">
+                <div class="rounded-3xl overflow-hidden border border-teal-400/30 bg-zinc-900 shadow-2xl">
+                    <img src="terra-world-overlook-bridge.png" alt="Multi-modal pedestrian overlook above a dedicated Autonomous Way corridor separated from traditional car lanes and park trails" class="w-full h-full object-cover">
+                </div>
+                <p class="text-center text-xs font-mono tracking-widest text-zinc-400 mt-4">
+                    FIG 01 • MULTI-MODAL OVERLOOK • TRADITIONAL ROADWAY • DEDICATED AVW CORRIDOR • PEDESTRIAN GREENWAY
+                </p>
             </div>
         </div>
     </section>
 
     <!-- OVERVIEW: WHAT IS TERRA -->
-    <section class="py-20">
+    <section class="py-20 border-t border-zinc-800">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-16 items-start">
+            <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
                 <div class="space-y-6">
                     <div class="text-xs font-mono tracking-widest text-teal-400">OVERVIEW</div>
                     <h2 class="heading-font text-4xl font-semibold tracking-tight">What is Terra?</h2>
@@ -120,6 +102,25 @@
                             <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
                                 Dedicated physical and digital corridors where verified robots and carriers operate cleanly apart from human traffic under shared Geo Layer rules.
                             </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMMUNITY PLAZA IMAGE -->
+            <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+                <div class="grid lg:grid-cols-12 items-center">
+                    <div class="lg:col-span-8">
+                        <img src="terra-world-community-plaza.png" alt="Residents walking and relaxing on a leafy community plaza separated from a sunken, fenced Autonomous Way corridor" class="w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-4 p-8 md:p-10 space-y-4">
+                        <div class="text-xs font-mono tracking-widest text-teal-400">EVERYDAY COEXISTENCE</div>
+                        <h3 class="heading-font text-2xl font-semibold">Protected Human Spaces</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            Dedicated infrastructure keeps traditional street traffic on one side and fenced, grade-separated robotic corridors on the other—giving residents quiet, walkable plazas right in between.
+                        </p>
+                        <div class="text-xs font-mono text-zinc-500 pt-2 border-t border-zinc-800">
+                            FIG 02 • COMMUNITY PLAZA & SUNKEN AVW
                         </div>
                     </div>
                 </div>
@@ -168,7 +169,7 @@
         </div>
     </section>
 
-    <!-- AVW CORRIDOR VISUAL SIMULATION -->
+    <!-- AVW CORRIDOR: URBAN INTEGRATION -->
     <section id="avw-infrastructure" class="py-24 border-t border-zinc-800">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-14">
@@ -183,23 +184,14 @@
                 </p>
             </div>
 
-            <div class="max-w-4xl mx-auto relative mb-20">
-                <div class="border border-teal-400/20 rounded-3xl bg-zinc-900/60 p-6 md:p-8 backdrop-blur">
-                    <div class="h-72 md:h-80 border-2 border-dashed border-teal-400/40 rounded-2xl relative overflow-hidden bg-zinc-950/50">
-                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-teal-400/5 to-transparent"></div>
-                        <div class="absolute top-1/3 left-0 right-0 h-1.5 bg-teal-400/25"></div>
-                        <div class="absolute bottom-1/3 left-0 right-0 h-1.5 bg-teal-400/25"></div>
-                        
-                        <div class="absolute top-1/3 left-8 w-7 h-7 bg-teal-400 rounded-full flex items-center justify-center text-sm shadow-lg shadow-teal-400/30 animate-[moveRight_5s_linear_infinite]">🤖</div>
-                        <div class="absolute bottom-1/3 left-20 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center text-xs shadow-lg shadow-cyan-400/30 animate-[moveRight_3.8s_linear_infinite]">📦</div>
-                        
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <span class="text-xs md:text-sm font-mono tracking-[0.2em] text-teal-400/60 uppercase">
-                                High-Speed Autonomous Corridor
-                            </span>
-                        </div>
-                    </div>
+            <!-- CAFE WAY IMAGE -->
+            <div class="max-w-6xl mx-auto mb-20">
+                <div class="rounded-3xl overflow-hidden border border-teal-400/30 bg-zinc-900 shadow-2xl">
+                    <img src="terra-world-cafe-way.png" alt="Outdoor urban cafe patio separated by concrete planters and steel barriers from an exclusive Autonomous Way corridor" class="w-full h-full object-cover">
                 </div>
+                <p class="text-center text-xs font-mono tracking-widest text-zinc-400 mt-4">
+                    FIG 03 • URBAN CAFÉ & AVW BOUNDARY • DEDICATED CORRIDOR WITH NO HUMAN TRAFFIC
+                </p>
             </div>
 
             <!-- AVW Layers & Core Benefits -->
@@ -313,55 +305,67 @@
         </div>
     </section>
 
-    <!-- IMPLEMENTATION ROADMAP -->
+    <!-- IMPLEMENTATION ROADMAP & SUBURBAN GREENWAY -->
     <section class="py-24">
-        <div class="max-w-4xl mx-auto px-6">
+        <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16">
                 <h2 class="heading-font text-4xl font-semibold tracking-tight mb-4">Implementation Path</h2>
                 <p class="text-zinc-400">A phased approach from foundation to societal fabric.</p>
             </div>
 
-            <div class="space-y-0 relative">
-                <div class="absolute left-[19px] top-3 bottom-3 w-px bg-zinc-800"></div>
+            <div class="grid lg:grid-cols-12 gap-14 items-center">
+                <div class="lg:col-span-6 space-y-0 relative">
+                    <div class="absolute left-[19px] top-3 bottom-3 w-px bg-zinc-800"></div>
 
-                <div class="relative flex gap-8 pb-12">
-                    <div class="w-10 h-10 rounded-full bg-teal-400 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">0</div>
-                    <div>
-                        <h3 class="text-xl font-semibold mb-2">Phase 0 — Foundation</h3>
-                        <p class="text-zinc-400 text-sm leading-relaxed">
-                            Refine RoboSign™ for robotics. Define Orbital AII Network APIs, positioning, and orchestration. Build digital-twin simulators. Begin regulatory engagement for pilot zones.
-                        </p>
+                    <div class="relative flex gap-8 pb-12">
+                        <div class="w-10 h-10 rounded-full bg-teal-400 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">0</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Phase 0 — Foundation</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                Refine RoboSign™ for robotics. Define Orbital AII Network APIs, positioning, and orchestration. Build digital-twin simulators. Begin regulatory engagement for pilot zones.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-8 pb-12">
+                        <div class="w-10 h-10 rounded-full bg-teal-400/80 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">1</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Phase 1 — Pilot Township</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                Select or construct a 5–20 km² living laboratory. Deploy core AVZ grid and initial fleet of carriers and delivery units. Launch peer-to-peer delivery MVP. Measure uptime, success rate, energy, and public acceptance.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-8 pb-12">
+                        <div class="w-10 h-10 rounded-full bg-teal-400/60 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">2</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Phase 2 — Regional Expansion</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                Connect multiple pilots. Introduce controlled hybrid interfaces. Expand the same identity backbone to construction, logistics, and specialized robots.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-8">
+                        <div class="w-10 h-10 rounded-full bg-teal-400/40 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">3</div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Phase 3 — Societal Fabric</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">
+                                National planning guidelines. Full ecosystem maturity. Robots operate as normalized infrastructure with continuous identity and audit under REALAiiD.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="relative flex gap-8 pb-12">
-                    <div class="w-10 h-10 rounded-full bg-teal-400/80 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">1</div>
-                    <div>
-                        <h3 class="text-xl font-semibold mb-2">Phase 1 — Pilot Township</h3>
-                        <p class="text-zinc-400 text-sm leading-relaxed">
-                            Select or construct a 5–20 km² living laboratory. Deploy core AVZ grid and initial fleet of carriers and delivery units. Launch peer-to-peer delivery MVP. Measure uptime, success rate, energy, and public acceptance.
-                        </p>
+                <!-- SUBURBAN GREENWAY IMAGE -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+                        <img src="terra-world-suburban-greenway.png" alt="Families, runners, and dog-walkers on a pedestrian greenway beside a grade-separated suburban Autonomous Way corridor" class="w-full h-full object-cover">
                     </div>
-                </div>
-
-                <div class="relative flex gap-8 pb-12">
-                    <div class="w-10 h-10 rounded-full bg-teal-400/60 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">2</div>
-                    <div>
-                        <h3 class="text-xl font-semibold mb-2">Phase 2 — Regional Expansion</h3>
-                        <p class="text-zinc-400 text-sm leading-relaxed">
-                            Connect multiple pilots. Introduce controlled hybrid interfaces. Expand the same identity backbone to construction, logistics, and specialized robots.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="relative flex gap-8">
-                    <div class="w-10 h-10 rounded-full bg-teal-400/40 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 z-10">3</div>
-                    <div>
-                        <h3 class="text-xl font-semibold mb-2">Phase 3 — Societal Fabric</h3>
-                        <p class="text-zinc-400 text-sm leading-relaxed">
-                            National planning guidelines. Full ecosystem maturity. Robots operate as normalized infrastructure with continuous identity and audit under REALAiiD.
-                        </p>
-                    </div>
+                    <p class="text-center text-xs font-mono tracking-widest text-zinc-400 mt-4">
+                        FIG 04 • PILOT TOWNSHIP EXTENSION • GRADE-SEPARATED SUBURBAN GREENWAY
+                    </p>
                 </div>
             </div>
         </div>

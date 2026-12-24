@@ -17,21 +17,21 @@
         }
 
         @keyframes shieldPulse {
-            0%, 100% { opacity: 0.85; }
-            50% { opacity: 1; }
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
         }
     </style>
 </head>
-<body class="bg-zinc-950 text-white">
+<body class="bg-zinc-950 text-white antialiased">
     <!-- NAV -->
-    <nav class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-lg fixed w-full z-50">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-            <div class="flex items-center gap-3">
+    <nav class="border-b border-zinc-800 bg-zinc-950/85 backdrop-blur-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center text-xl font-bold">🌍</div>
                 <span class="heading-font text-2xl font-semibold tracking-tighter">TERRA</span>
-            </div>
+            </a>
             
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
                 <a href="index.html" class="hover:text-teal-400 transition-colors">Home</a>
                 <a href="the-world-of-terra.html" class="hover:text-teal-400 transition-colors">The World</a>
                 <a href="autonomous-zones-and-ways.html" class="hover:text-teal-400 transition-colors">Autonomous Zones</a>
@@ -41,7 +41,7 @@
             </div>
             
             <div class="flex items-center gap-4">
-                <a href="join-realaid.html" class="px-6 py-2.5 bg-white text-zinc-900 rounded-full font-semibold hover:bg-teal-400 hover:text-white transition-all">
+                <a href="join-realaid.html" class="px-5 py-2 bg-white text-zinc-900 rounded-full text-sm font-semibold hover:bg-teal-400 hover:text-zinc-950 transition-all">
                     Claim Identity
                 </a>
             </div>
@@ -49,53 +49,56 @@
     </nav>
 
     <!-- HERO -->
-    <section class="pt-28 pb-16 bg-gradient-to-b from-zinc-950 to-zinc-900">
+    <section class="pt-28 pb-16 bg-gradient-to-b from-zinc-950 via-zinc-900/80 to-zinc-950">
         <div class="max-w-7xl mx-auto px-6 text-center">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-400/10 border border-teal-400/30 text-teal-400 text-xs font-mono tracking-widest mb-6">
+                <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
                 NOW FEATURING TERRA AIR HARDWARE
             </div>
-            <h1 class="heading-font text-6xl md:text-7xl font-semibold tracking-tighter mb-6">
+            <h1 class="heading-font text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tighter mb-6">
                 Security & Sovereignty
             </h1>
-            <p class="text-xl md:text-2xl text-teal-400 max-w-3xl mx-auto">
+            <p class="text-lg sm:text-xl md:text-2xl text-teal-400/90 max-w-3xl mx-auto leading-relaxed">
                 Protected by RoboSign™, Bio-Sign™, and TERRA Air — High-trust identity and receive-only environmental signal monitoring for the symbiotic era
             </p>
         </div>
     </section>
 
     <!-- VISUAL SHIELD -->
-    <section class="py-12">
-        <div class="max-w-md mx-auto text-center">
-            <div class="relative w-64 h-64 mx-auto">
+    <section class="py-10">
+        <div class="max-w-md mx-auto text-center px-6">
+            <div class="relative w-56 h-56 mx-auto">
                 <div class="absolute inset-0 border-8 border-teal-400/30 rounded-full shield-pulse"></div>
-                <div class="absolute inset-8 border-4 border-cyan-400/40 rounded-full"></div>
-                <div class="absolute inset-0 flex items-center justify-center text-8xl">🛡️</div>
+                <div class="absolute inset-7 border-4 border-cyan-400/40 rounded-full"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-7xl">🛡️</div>
             </div>
-            <div class="text-xs font-mono tracking-widest text-teal-400 mt-6">SOVEREIGN IDENTITY ACTIVE • RECEIVE-ONLY SIGNAL LOGGING</div>
+            <div class="text-xs font-mono tracking-widest text-teal-400 mt-6">
+                SOVEREIGN IDENTITY ACTIVE • RECEIVE-ONLY SIGNAL LOGGING
+            </div>
         </div>
     </section>
 
     <!-- MAIN CONTENT -->
     <section class="py-20">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-16">
+            <div class="grid md:grid-cols-2 gap-16 items-start">
                 <div class="space-y-12">
                     <div>
-                        <h2 class="heading-font text-4xl font-semibold mb-8">The Foundation of Trust</h2>
-                        <p class="text-lg text-zinc-300">
+                        <h2 class="heading-font text-4xl font-semibold mb-6">The Foundation of Trust</h2>
+                        <p class="text-lg text-zinc-300 leading-relaxed">
                             Terra operates as a high-trust environment where every entity — human or machine — is verifiable. 
                             Sovereignty is not optional; it is the core security model.
                         </p>
                     </div>
 
-                    <div class="space-y-10">
+                    <div class="space-y-6">
                         <!-- RoboSign -->
-                        <div class="bg-zinc-900 border border-teal-400/20 rounded-3xl p-8">
+                        <div class="bg-zinc-900/90 border border-teal-400/20 hover:border-teal-400/50 transition-all rounded-3xl p-8">
                             <div class="flex items-start gap-6">
-                                <div class="text-5xl">🔑</div>
+                                <div class="text-4xl shrink-0">🔑</div>
                                 <div>
-                                    <h3 class="text-2xl font-semibold mb-3 text-teal-400">RoboSign™</h3>
-                                    <p class="text-zinc-400">
+                                    <h3 class="text-2xl font-semibold mb-2 text-teal-400">RoboSign™</h3>
+                                    <p class="text-zinc-400 leading-relaxed">
                                         Unclonable digital identity for every robot, drone, and autonomous node. 
                                         Provides cryptographic verification, audit trails, and behavioral integrity in Terra and on Autonomous Ways.
                                     </p>
@@ -104,12 +107,12 @@
                         </div>
 
                         <!-- Bio-Sign -->
-                        <div class="bg-zinc-900 border border-teal-400/20 rounded-3xl p-8">
+                        <div class="bg-zinc-900/90 border border-teal-400/20 hover:border-teal-400/50 transition-all rounded-3xl p-8">
                             <div class="flex items-start gap-6">
-                                <div class="text-5xl">🔗</div>
+                                <div class="text-4xl shrink-0">🔗</div>
                                 <div>
-                                    <h3 class="text-2xl font-semibold mb-3 text-teal-400">Bio-Sign™</h3>
-                                    <p class="text-zinc-400">
+                                    <h3 class="text-2xl font-semibold mb-2 text-teal-400">Bio-Sign™</h3>
+                                    <p class="text-zinc-400 leading-relaxed">
                                         Secure coupling between humans/organizations and their autonomous assets. 
                                         Links REALAiiD sovereign identity with machines while maintaining minimal disclosure and privacy.
                                     </p>
@@ -121,29 +124,33 @@
 
                 <div>
                     <h3 class="text-teal-400 text-xl font-semibold mb-6">Comprehensive Protections</h3>
-                    <div class="space-y-6">
-                        <div class="flex gap-5 bg-zinc-900/70 border border-zinc-700 rounded-2xl p-6">
-                            <span class="text-4xl">📡</span>
+                    <div class="space-y-5">
+                        <div class="flex gap-5 bg-zinc-900/70 border border-zinc-800 hover:border-zinc-600 transition-all rounded-2xl p-6">
+                            <span class="text-3xl shrink-0">📡</span>
                             <div>
-                                <strong>TERRA Air — RF & Acoustic Monitoring</strong>
-                                <p class="text-sm text-zinc-400 mt-1">
+                                <strong class="text-white">TERRA Air — RF & Acoustic Monitoring</strong>
+                                <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
                                     Receive-only baseline logging for radio-frequency energy and ambient sound/ultrasound. 
                                     Flags statistical anomalies for human review without guessing sources or making unverified attribution claims.
                                 </p>
                             </div>
                         </div>
-                        <div class="flex gap-5 bg-zinc-900/70 border border-zinc-700 rounded-2xl p-6">
-                            <span class="text-4xl">🛡️</span>
+                        <div class="flex gap-5 bg-zinc-900/70 border border-zinc-800 hover:border-zinc-600 transition-all rounded-2xl p-6">
+                            <span class="text-3xl shrink-0">🛡️</span>
                             <div>
-                                <strong>Aether Guard Integration</strong>
-                                <p class="text-sm text-zinc-400 mt-1">Specialized response framework for documenting and reviewing technology-related incidents reported within Terra.</p>
+                                <strong class="text-white">Aether Guard Integration</strong>
+                                <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                                    Specialized response framework for documenting and reviewing technology-related incidents reported within Terra.
+                                </p>
                             </div>
                         </div>
-                        <div class="flex gap-5 bg-zinc-900/70 border border-zinc-700 rounded-2xl p-6">
-                            <span class="text-4xl">🌐</span>
+                        <div class="flex gap-5 bg-zinc-900/70 border border-zinc-800 hover:border-zinc-600 transition-all rounded-2xl p-6">
+                            <span class="text-3xl shrink-0">🌐</span>
                             <div>
-                                <strong>Public vs Private Nodes</strong>
-                                <p class="text-sm text-zinc-400 mt-1">Transparent public infrastructure visibility with strict authenticated access for private assets.</p>
+                                <strong class="text-white">Public vs Private Nodes</strong>
+                                <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                                    Transparent public infrastructure visibility with strict authenticated access for private assets.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -160,16 +167,16 @@
                 <h2 class="heading-font text-4xl md:text-5xl font-semibold tracking-tight mb-4">
                     The TERRA Air Hardware Lineup
                 </h2>
-                <p class="text-zinc-400 text-lg">
+                <p class="text-zinc-400 text-lg leading-relaxed">
                     Purpose-built, receive-only devices engineered to measure invisible airborne RF and acoustic changes against a room’s normal baseline—starting with the open FieldCore development kit before consumer rollout.
                 </p>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- FieldCore -->
-                <div class="bg-zinc-950 border border-teal-400/30 rounded-3xl overflow-hidden flex flex-col">
+                <!-- 1. FieldCore -->
+                <div class="bg-zinc-950 border border-teal-400/30 hover:border-teal-400/70 transition-all rounded-3xl overflow-hidden flex flex-col shadow-lg">
                     <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-                        <img src="watermarked_img_18000752639783226695.jpg" alt="TERRA Air FieldCore TA-DEV-01" class="w-full h-full object-cover">
+                        <img src="terra-air-fieldcore.jpg" alt="TERRA Air FieldCore TA-DEV-01" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-6 flex-1 flex flex-col">
                         <div class="flex items-center justify-between text-xs font-mono text-teal-400 mb-2">
@@ -177,7 +184,7 @@
                             <span class="px-2 py-0.5 rounded bg-teal-400/10 border border-teal-400/30">BUILD FIRST</span>
                         </div>
                         <h3 class="text-xl font-semibold mb-2">TERRA Air FieldCore</h3>
-                        <p class="text-sm text-zinc-400 mb-4 flex-1">
+                        <p class="text-sm text-zinc-400 mb-4 flex-1 leading-relaxed">
                             Open bench-test and site-visit kit built on Raspberry Pi 5 and Teensy 4.1 with broadband RF (AD8318) and ultrasonic MEMS mic channels.
                         </p>
                         <div class="text-xs text-zinc-500 border-t border-zinc-800 pt-3">
@@ -186,10 +193,10 @@
                     </div>
                 </div>
 
-                <!-- Outlet -->
-                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden flex flex-col">
+                <!-- 2. Outlet -->
+                <div class="bg-zinc-950 border border-zinc-800 hover:border-cyan-400/40 transition-all rounded-3xl overflow-hidden flex flex-col shadow-lg">
                     <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-                        <img src="watermarked_img_10206314362544185936.jpg" alt="TERRA Air Outlet TA-IND-01" class="w-full h-full object-cover">
+                        <img src="terra-air-outlet.jpg" alt="TERRA Air Outlet TA-IND-01" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-6 flex-1 flex flex-col">
                         <div class="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
@@ -197,7 +204,7 @@
                             <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">CONCEPT</span>
                         </div>
                         <h3 class="text-xl font-semibold mb-2">TERRA Air Outlet</h3>
-                        <p class="text-sm text-zinc-400 mb-4 flex-1">
+                        <p class="text-sm text-zinc-400 mb-4 flex-1 leading-relaxed">
                             Compact everyday wall plug-in indicator displaying plain-language status (Normal / Unusual Signal) with exact timestamps.
                         </p>
                         <div class="text-xs text-zinc-500 border-t border-zinc-800 pt-3">
@@ -206,10 +213,10 @@
                     </div>
                 </div>
 
-                <!-- Horizon -->
-                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden flex flex-col">
+                <!-- 3. Horizon -->
+                <div class="bg-zinc-950 border border-zinc-800 hover:border-cyan-400/40 transition-all rounded-3xl overflow-hidden flex flex-col shadow-lg">
                     <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-                        <img src="watermarked_img_3640455588813029560.jpg" alt="TERRA Air Horizon TA-IND-02" class="w-full h-full object-cover">
+                        <img src="terra-air-horizon.jpg" alt="TERRA Air Horizon TA-IND-02" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-6 flex-1 flex flex-col">
                         <div class="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
@@ -217,7 +224,7 @@
                             <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">CONCEPT</span>
                         </div>
                         <h3 class="text-xl font-semibold mb-2">TERRA Air Horizon</h3>
-                        <p class="text-sm text-zinc-400 mb-4 flex-1">
+                        <p class="text-sm text-zinc-400 mb-4 flex-1 leading-relaxed">
                             Nightstand monitor featuring a dimmable 24-hour rolling baseline graph, external RF antenna, and three-LED status strip.
                         </p>
                         <div class="text-xs text-zinc-500 border-t border-zinc-800 pt-3">
@@ -226,10 +233,10 @@
                     </div>
                 </div>
 
-                <!-- Canopy -->
-                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden flex flex-col">
+                <!-- 4. Canopy -->
+                <div class="bg-zinc-950 border border-zinc-800 hover:border-cyan-400/40 transition-all rounded-3xl overflow-hidden flex flex-col shadow-lg">
                     <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-                        <img src="watermarked_img_384251806284137995.jpg" alt="TERRA Air Canopy TA-IND-03" class="w-full h-full object-cover">
+                        <img src="terra-air-canopy.jpg" alt="TERRA Air Canopy TA-IND-03" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-6 flex-1 flex flex-col">
                         <div class="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
@@ -237,7 +244,7 @@
                             <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">CONCEPT</span>
                         </div>
                         <h3 class="text-xl font-semibold mb-2">TERRA Air Canopy</h3>
-                        <p class="text-sm text-zinc-400 mb-4 flex-1">
+                        <p class="text-sm text-zinc-400 mb-4 flex-1 leading-relaxed">
                             Low-profile ceiling puck designed for unobstructed room-wide acoustics, powered via PoE to eliminate wireless self-interference.
                         </p>
                         <div class="text-xs text-zinc-500 border-t border-zinc-800 pt-3">
@@ -249,12 +256,12 @@
         </div>
     </section>
 
-    <!-- TERRA AIR TRACE MOBILE APP -->
+    <!-- 5. TERRA AIR TRACE MOBILE APP -->
     <section class="py-20 border-t border-zinc-800">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid md:grid-cols-2 gap-14 items-center">
-                <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900">
-                    <img src="watermarked_img_2008171747859067657.jpg" alt="TERRA Air Trace Mobile Companion App" class="w-full h-full object-cover">
+                <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+                    <img src="terra-air-trace-app.jpg" alt="TERRA Air Trace Mobile Companion App" class="w-full h-full object-cover">
                 </div>
 
                 <div class="space-y-6">
@@ -262,26 +269,26 @@
                     <h2 class="heading-font text-4xl font-semibold tracking-tight">
                         Clear Evidence Logging, Zero Guesswork
                     </h2>
-                    <p class="text-zinc-300 text-lg">
-                        The TERRA Air mobile app syncs derived signal summaries during RF-silent windows—never streaming live Wi-Fi during active measurements and never uploading raw private conversations by default.
+                    <p class="text-zinc-300 text-lg leading-relaxed">
+                        The TERRA Air mobile app syncs derived signal summaries during RF-silent windows—avoiding live Wi-Fi streaming during active measurements and keeping raw private audio off the cloud by default.
                     </p>
 
                     <div class="grid sm:grid-cols-2 gap-4 pt-2">
                         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-                            <div class="text-emerald-400 font-semibold text-sm mb-1">● Normal (Green)</div>
-                            <p class="text-xs text-zinc-400">Readings remain within the room’s established 2-week baseline.</p>
+                            <div class="text-emerald-400 font-semibold text-sm mb-1.5">● Normal (Green)</div>
+                            <p class="text-xs text-zinc-400 leading-relaxed">Readings remain within the room’s established 2-week baseline.</p>
                         </div>
                         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-                            <div class="text-amber-400 font-semibold text-sm mb-1">● Anomaly (Amber)</div>
-                            <p class="text-xs text-zinc-400">Statistical spike logged with timestamp, duration, and <em>Source: Unknown</em>.</p>
+                            <div class="text-amber-400 font-semibold text-sm mb-1.5">● Anomaly (Amber)</div>
+                            <p class="text-xs text-zinc-400 leading-relaxed">Statistical spike logged with timestamp, duration, and <em>Source: Unknown</em>.</p>
                         </div>
                         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-                            <div class="text-cyan-400 font-semibold text-sm mb-1">● Correlated Event</div>
-                            <p class="text-xs text-zinc-400">Separate user observation overlaps a sensor anomaly window—flagged for review.</p>
+                            <div class="text-cyan-400 font-semibold text-sm mb-1.5">● Correlated Event</div>
+                            <p class="text-xs text-zinc-400 leading-relaxed">Separate user observation overlaps a sensor anomaly window—flagged for review.</p>
                         </div>
                         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-                            <div class="text-rose-400 font-semibold text-sm mb-1">● Safety Check (Red)</div>
-                            <p class="text-xs text-zinc-400">Sustained high level prompting verification with a calibrated meter.</p>
+                            <div class="text-rose-400 font-semibold text-sm mb-1.5">● Safety Check (Red)</div>
+                            <p class="text-xs text-zinc-400 leading-relaxed">Sustained high level prompting verification with a calibrated meter.</p>
                         </div>
                     </div>
 
@@ -296,11 +303,11 @@
     <!-- CTA -->
     <section class="py-24 bg-zinc-900 text-center border-t border-zinc-800">
         <div class="max-w-2xl mx-auto px-6">
-            <h2 class="heading-font text-5xl font-semibold mb-6">Sovereignty is Your Shield</h2>
+            <h2 class="heading-font text-4xl sm:text-5xl font-semibold mb-6">Sovereignty is Your Shield</h2>
             <p class="text-zinc-400 text-lg mb-10">
                 Claim your digital identity and operate securely within Terra’s protected ecosystem.
             </p>
-            <a href="join-realaid.html" class="inline-flex items-center gap-3 px-10 py-5 bg-teal-400 text-zinc-900 rounded-3xl text-xl font-semibold hover:bg-teal-300 transition-all">
+            <a href="join-realaid.html" class="inline-flex items-center gap-3 px-10 py-5 bg-teal-400 text-zinc-950 rounded-3xl text-xl font-semibold hover:bg-teal-300 transition-all">
                 Secure Your Place in Terra <i class="fas fa-arrow-right"></i>
             </a>
         </div>

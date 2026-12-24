@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security & Sovereignty — Terra</title>
+    <title>Technology & Visualization — Terra</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -12,11 +12,11 @@
         body { font-family: 'Inter', system-ui, sans-serif; }
         .heading-font { font-family: 'Space Grotesk', sans-serif; }
 
-        .shield-pulse {
-            animation: shieldPulse 4s ease-in-out infinite;
+        .pulse-ring {
+            animation: pulseRing 4s ease-in-out infinite;
         }
 
-        @keyframes shieldPulse {
+        @keyframes pulseRing {
             0%, 100% { opacity: 0.85; transform: scale(1); }
             50% { opacity: 1; transform: scale(1.03); }
         }
@@ -35,8 +35,8 @@
                 <a href="index.html" class="hover:text-teal-400 transition-colors">Home</a>
                 <a href="the-world-of-terra.html" class="hover:text-teal-400 transition-colors">The World</a>
                 <a href="autonomous-zones-and-ways.html" class="hover:text-teal-400 transition-colors">Autonomous Zones</a>
-                <a href="technology-and-visualization.html" class="hover:text-teal-400 transition-colors">Technology</a>
-                <a href="security-and-sovereignty.html" class="text-teal-400">Security</a>
+                <a href="technology-and-visualization.html" class="text-teal-400">Technology</a>
+                <a href="security-and-sovereignty.html" class="hover:text-teal-400 transition-colors">Security</a>
                 <a href="aether-guard.html" class="hover:text-teal-400 transition-colors">Aether Guard</a>
             </div>
             
@@ -53,224 +53,168 @@
         <div class="max-w-7xl mx-auto px-6 text-center">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-400/10 border border-teal-400/30 text-teal-400 text-xs font-mono tracking-widest mb-6">
                 <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                NOW FEATURING TERRA AIR HARDWARE
+                CORE INFRASTRUCTURE • NODES • GEO LAYER
             </div>
             <h1 class="heading-font text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tighter mb-6">
-                Security & Sovereignty
+                Technology & Visualization
             </h1>
             <p class="text-lg sm:text-xl md:text-2xl text-teal-400/90 max-w-3xl mx-auto leading-relaxed">
-                Protected by RoboSign™, Bio-Sign™, and TERRA Air — High-trust identity and receive-only environmental signal monitoring for the symbiotic era
+                The unified stack connecting geospatial mapping, verifiable machine nodes, RoboSign™ identity, and multimodal intelligence across the Terra ecosystem.
             </p>
         </div>
     </section>
 
-    <!-- VISUAL SHIELD -->
-    <section class="py-10">
-        <div class="max-w-md mx-auto text-center px-6">
-            <div class="relative w-56 h-56 mx-auto">
-                <div class="absolute inset-0 border-8 border-teal-400/30 rounded-full shield-pulse"></div>
-                <div class="absolute inset-7 border-4 border-cyan-400/40 rounded-full"></div>
-                <div class="absolute inset-0 flex items-center justify-center text-7xl">🛡️</div>
+    <!-- 1. ARCHITECTURE STACK IMAGE -->
+    <section class="py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+                <img src="terra-tech-architecture.png" alt="TERRA Core Technology Stack Architecture" class="w-full h-full object-cover">
             </div>
-            <div class="text-xs font-mono tracking-widest text-teal-400 mt-6">
-                SOVEREIGN IDENTITY ACTIVE • RECEIVE-ONLY SIGNAL LOGGING
-            </div>
+            <p class="text-center text-xs font-mono tracking-widest text-zinc-400 mt-4">
+                FIG 01 • UNIFIED STACK: GEO LAYER → NODES → IDENTITY → MULTIMODAL INDEXING
+            </p>
         </div>
     </section>
 
-    <!-- MAIN CONTENT -->
-    <section class="py-20">
+    <!-- 2. THE GEO LAYER -->
+    <section id="geo-layer" class="py-20 border-t border-zinc-800">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-16 items-start">
-                <div class="space-y-12">
-                    <div>
-                        <h2 class="heading-font text-4xl font-semibold mb-6">The Foundation of Trust</h2>
-                        <p class="text-lg text-zinc-300 leading-relaxed">
-                            Terra operates as a high-trust environment where every entity — human or machine — is verifiable. 
-                            Sovereignty is not optional; it is the core security model.
-                        </p>
-                    </div>
-
-                    <div class="space-y-6">
-                        <!-- RoboSign -->
-                        <div class="bg-zinc-900/90 border border-teal-400/20 hover:border-teal-400/50 transition-all rounded-3xl p-8">
-                            <div class="flex items-start gap-6">
-                                <div class="text-4xl shrink-0">🔑</div>
-                                <div>
-                                    <h3 class="text-2xl font-semibold mb-2 text-teal-400">RoboSign™</h3>
-                                    <p class="text-zinc-400 leading-relaxed">
-                                        Unclonable digital identity for every robot, drone, and autonomous node. 
-                                        Provides cryptographic verification, audit trails, and behavioral integrity in Terra and on Autonomous Ways.
-                                    </p>
-                                </div>
-                            </div>
+            <div class="grid md:grid-cols-2 gap-14 items-center">
+                <div class="space-y-6">
+                    <div class="text-xs font-mono tracking-widest text-teal-400">SPATIAL FOUNDATION</div>
+                    <h2 class="heading-font text-4xl font-semibold tracking-tight">
+                        The Geo Layer
+                    </h2>
+                    <p class="text-zinc-300 text-lg leading-relaxed">
+                        Every entity, corridor, and measurement inside Terra is anchored to a privacy-first geospatial grid. Rather than exposing personal street addresses, the Geo Layer maps generalized zones, transit corridors, and node coverage boundaries.
+                    </p>
+                    <div class="space-y-4 text-sm text-zinc-400">
+                        <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5">
+                            <strong class="text-white block mb-1">Autonomous Zones & Ways</strong>
+                            Defines designated corridors, airspaces, and operational boundaries where verified machines and vehicles coordinate under shared rules.
                         </div>
-
-                        <!-- Bio-Sign -->
-                        <div class="bg-zinc-900/90 border border-teal-400/20 hover:border-teal-400/50 transition-all rounded-3xl p-8">
-                            <div class="flex items-start gap-6">
-                                <div class="text-4xl shrink-0">🔗</div>
-                                <div>
-                                    <h3 class="text-2xl font-semibold mb-2 text-teal-400">Bio-Sign™</h3>
-                                    <p class="text-zinc-400 leading-relaxed">
-                                        Secure coupling between humans/organizations and their autonomous assets. 
-                                        Links REALAiiD sovereign identity with machines while maintaining minimal disclosure and privacy.
-                                    </p>
-                                </div>
-                            </div>
+                        <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5">
+                            <strong class="text-white block mb-1">Public vs. Private Spatial Layers</strong>
+                            Separates transparent public infrastructure maps from authenticated private site logs so organizations keep control over local telemetry.
                         </div>
                     </div>
                 </div>
 
-                <div>
-                    <h3 class="text-teal-400 text-xl font-semibold mb-6">Comprehensive Protections</h3>
-                    <div class="space-y-5">
-                        <div class="flex gap-5 bg-zinc-900/70 border border-zinc-800 hover:border-zinc-600 transition-all rounded-2xl p-6">
-                            <span class="text-3xl shrink-0">📡</span>
-                            <div>
-                                <strong class="text-white">TERRA Air — RF & Acoustic Monitoring</strong>
-                                <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
-                                    Receive-only baseline logging for radio-frequency energy and ambient sound/ultrasound. 
-                                    Flags statistical anomalies for human review without guessing sources or making unverified attribution claims.
-                                </p>
-                            </div>
+                <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+                    <img src="terra-geo-layer-map.png" alt="TERRA Geo Layer Geospatial Grid" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. NODES, ROBOSIGN & BIO-SIGN -->
+    <section id="nodes-robosign" class="py-20 bg-zinc-900/60 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-14 items-center">
+                <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl order-2 md:order-1">
+                    <img src="terra-robosign-nodes.png" alt="TERRA Nodes, RoboSign and Bio-Sign Architecture" class="w-full h-full object-cover">
+                </div>
+
+                <div class="space-y-6 order-1 md:order-2">
+                    <div class="text-xs font-mono tracking-widest text-teal-400">IDENTITY & TELEMETRY LAYER</div>
+                    <h2 class="heading-font text-4xl font-semibold tracking-tight">
+                        Nodes, RoboSign™ & Bio-Sign™
+                    </h2>
+                    <p class="text-zinc-300 text-lg leading-relaxed">
+                        In Terra, devices, vehicles, drones, and fixed infrastructure participate as authenticated nodes. Identity links every operational log back to a verifiable record.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-zinc-950 border border-teal-400/30 rounded-2xl p-5">
+                            <h3 class="text-lg font-semibold text-teal-400 mb-1.5">RoboSign™</h3>
+                            <p class="text-xs text-zinc-400 leading-relaxed">
+                                Cryptographic machine identity for robots, drones, and autonomous nodes—logging tamper-evident audit trails and machine vitals (thermal, power, link stability).
+                            </p>
                         </div>
-                        <div class="flex gap-5 bg-zinc-900/70 border border-zinc-800 hover:border-zinc-600 transition-all rounded-2xl p-6">
-                            <span class="text-3xl shrink-0">🛡️</span>
-                            <div>
-                                <strong class="text-white">Aether Guard Integration</strong>
-                                <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
-                                    Specialized response framework for documenting and reviewing technology-related incidents reported within Terra.
-                                </p>
-                            </div>
+                        <div class="bg-zinc-950 border border-cyan-400/30 rounded-2xl p-5">
+                            <h3 class="text-lg font-semibold text-cyan-400 mb-1.5">Bio-Sign™</h3>
+                            <p class="text-xs text-zinc-400 leading-relaxed">
+                                Verified coupling between humans/organizations and their autonomous assets, linking REALAiiD identity with optional, decoupled health-vitals correlation.
+                            </p>
                         </div>
-                        <div class="flex gap-5 bg-zinc-900/70 border border-zinc-800 hover:border-zinc-600 transition-all rounded-2xl p-6">
-                            <span class="text-3xl shrink-0">🌐</span>
-                            <div>
-                                <strong class="text-white">Public vs Private Nodes</strong>
-                                <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
-                                    Transparent public infrastructure visibility with strict authenticated access for private assets.
-                                </p>
-                            </div>
-                        </div>
+                    </div>
+
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5 text-xs text-zinc-400 leading-relaxed">
+                        <strong class="text-white">Active Nodes vs. Passive Receivers:</strong> Operational nodes (like autonomous vehicles and infrastructure controllers) actively exchange verified state updates. Receive-only environmental monitors (such as the <a href="security-and-sovereignty.html#terra-air" class="text-teal-400 hover:underline">TERRA Air</a> lineup) are <em>not</em> transmitting nodes—they are just one example of passive receivers that observe the environment without altering it.
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TERRA AIR HARDWARE ECOSYSTEM -->
-    <section id="terra-air" class="py-20 bg-zinc-900/60 border-t border-zinc-800">
+    <!-- 4. MULTIMODAL INDEXING & VISUALIZATION ENGINE -->
+    <section id="multimodal-engine" class="py-20 border-t border-zinc-800">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <div class="text-xs font-mono tracking-widest text-teal-400 mb-3">ENVIRONMENTAL SIGNAL MONITORING</div>
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="text-xs font-mono tracking-widest text-teal-400 mb-3">INTELLIGENCE & TIMELINE ALIGNMENT</div>
                 <h2 class="heading-font text-4xl md:text-5xl font-semibold tracking-tight mb-4">
-                    The TERRA Air Hardware Lineup
+                    Multimodal Indexing Engine
                 </h2>
                 <p class="text-zinc-400 text-lg leading-relaxed">
-                    Purpose-built, receive-only devices engineered to measure invisible airborne RF and acoustic changes against a room’s normal baseline—starting with the open FieldCore development kit before consumer rollout.
+                    TERRA brings spatial, visual, acoustic, and passive environmental streams onto a single timestamped timeline so operators and reviewers can inspect anomalies with full context.
                 </p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- 1. FieldCore -->
-                <div class="bg-zinc-950 border border-teal-400/30 hover:border-teal-400/70 transition-all rounded-3xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-                        <img src="terra-air-fieldcore.png" alt="TERRA Air FieldCore TA-DEV-01" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex items-center justify-between text-xs font-mono text-teal-400 mb-2">
-                            <span>TA-DEV-01</span>
-                            <span class="px-2 py-0.5 rounded bg-teal-400/10 border border-teal-400/30">BUILD FIRST</span>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">TERRA Air FieldCore</h3>
-                        <p class="text-sm text-zinc-400 mb-4 flex-1 leading-relaxed">
-                            Open bench-test and site-visit kit built on Raspberry Pi 5 and Teensy 4.1 with broadband RF (AD8318) and ultrasonic MEMS mic channels.
-                        </p>
-                        <div class="text-xs text-zinc-500 border-t border-zinc-800 pt-3">
-                            Placement: Workbench / tripod during blind testing
-                        </div>
-                    </div>
+            <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl mb-12">
+                <img src="terra-multimodal-engine.png" alt="TERRA Multimodal Indexing Engine Timeline" class="w-full h-full object-cover">
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-7">
+                    <div class="text-3xl mb-3">👁️</div>
+                    <h3 class="text-xl font-semibold mb-2 text-teal-400">Spatial & Visual Indexing</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Structures video, object, and scene metadata so physical environments and autonomous corridors are searchable by context rather than manual filenames.
+                    </p>
                 </div>
 
-                <!-- 2. Outlet -->
-                <div class="bg-zinc-950 border border-zinc-800 hover:border-cyan-400/40 transition-all rounded-3xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-                        <img src="terra-air-outlet.png" alt="TERRA Air Outlet TA-IND-01" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
-                            <span>TA-IND-01</span>
-                            <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">CONCEPT</span>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">TERRA Air Outlet</h3>
-                        <p class="text-sm text-zinc-400 mb-4 flex-1 leading-relaxed">
-                            Compact everyday wall plug-in indicator displaying plain-language status (Normal / Unusual Signal) with exact timestamps.
-                        </p>
-                        <div class="text-xs text-zinc-500 border-t border-zinc-800 pt-3">
-                            Placement: Open wall outlet away from heavy furniture
-                        </div>
-                    </div>
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-7">
+                    <div class="text-3xl mb-3">🔊</div>
+                    <h3 class="text-xl font-semibold mb-2 text-teal-400">Acoustic & Signal Context</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Aligns derived acoustic summaries and passive RF telemetry from compatible third-party or TERRA Air receivers onto a unified UTC event log.
+                    </p>
                 </div>
 
-                <!-- 3. Horizon -->
-                <div class="bg-zinc-950 border border-zinc-800 hover:border-cyan-400/40 transition-all rounded-3xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-                        <img src="terra-air-horizon.png" alt="TERRA Air Horizon TA-IND-02" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
-                            <span>TA-IND-02</span>
-                            <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">CONCEPT</span>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">TERRA Air Horizon</h3>
-                        <p class="text-sm text-zinc-400 mb-4 flex-1 leading-relaxed">
-                            Nightstand monitor featuring a dimmable 24-hour rolling baseline graph, external RF antenna, and three-LED status strip.
-                        </p>
-                        <div class="text-xs text-zinc-500 border-t border-zinc-800 pt-3">
-                            Placement: Bedside table, 2–3 ft from chargers/phones
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Canopy -->
-                <div class="bg-zinc-950 border border-zinc-800 hover:border-cyan-400/40 transition-all rounded-3xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="aspect-[4/3] bg-zinc-900 overflow-hidden">
-                        <img src="terra-air-canopy.png" alt="TERRA Air Canopy TA-IND-03" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
-                            <span>TA-IND-03</span>
-                            <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">CONCEPT</span>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">TERRA Air Canopy</h3>
-                        <p class="text-sm text-zinc-400 mb-4 flex-1 leading-relaxed">
-                            Low-profile ceiling puck designed for unobstructed room-wide acoustics, powered via PoE to eliminate wireless self-interference.
-                        </p>
-                        <div class="text-xs text-zinc-500 border-t border-zinc-800 pt-3">
-                            Placement: Ceiling center, away from fans/vents
-                        </div>
-                    </div>
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-7">
+                    <div class="text-3xl mb-3">🧾</div>
+                    <h3 class="text-xl font-semibold mb-2 text-teal-400">Auditable Outputs</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Keeps raw measurements, machine telemetry, and human-reported observations strictly separated so downstream review by engineers or clinicians stays verifiable.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. TERRA AIR TRACE MOBILE APP -->
-    <section class="py-20 border-t border-zinc-800">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-14 items-center">
-                <div class="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
-                    <img src="terra-air-trace-app.png" alt="TERRA Air Trace Mobile Companion App" class="w-full h-full object-cover">
-                </div>
+    <!-- CTA -->
+    <section class="py-24 bg-zinc-900 text-center border-t border-zinc-800">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="heading-font text-4xl sm:text-5xl font-semibold mb-6">Explore the Connected Ecosystem</h2>
+            <p class="text-zinc-400 text-lg mb-10 leading-relaxed">
+                See how verified identity, passive environmental monitoring, and Aether Guard review standards work together across Terra.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="security-and-sovereignty.html" class="inline-flex items-center gap-3 px-8 py-4 bg-teal-400 text-zinc-950 rounded-full text-lg font-semibold hover:bg-teal-300 transition-all">
+                    Security & Trust <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="aether-guard.html" class="inline-flex items-center gap-3 px-8 py-4 bg-zinc-800 text-white border border-zinc-700 rounded-full text-lg font-semibold hover:bg-zinc-700 transition-all">
+                    Aether Guard
+                </a>
+            </div>
+        </div>
+    </section>
 
-                <div class="space-y-6">
-                    <div class="text-xs font-mono tracking-widest text-teal-400">MOBILE COMPANION • TERRA AIR TRACE</div>
-                    <h2 class="heading-font text-4xl font-semibold tracking-tight">
-                        Clear Evidence Logging, Zero Guesswork
-                    </h2>
-                    <p class="text-zinc-300 text-lg leading-relaxed">
-                        The TERRA Air mobile app syncs derived signal summaries during RF-silent windows—avoiding live Wi-Fi streaming during active measurements and keeping raw private audio off the cloud by default.
-                    </p>
-
-                    <div class="grid sm:grid-cols-2 gap-4
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-zinc-800 py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500 text-sm">
+            <p>© 2026 Terra • Solomon Kin, LLC • REALAiiD Ecosystem • All Rights Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>

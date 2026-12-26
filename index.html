@@ -5,6 +5,7 @@
     <title>Terra — Living Digital Twin of Earth</title>
     <meta name="description" content="Terra is the living Autonomy-Oriented Digital Twin of Earth. Visualize frequencies, autonomous nodes, and sovereign systems in real time.">
     <link rel="canonical" href="https://realaiterravc.com/">
+    <link rel="icon" type="image/svg+xml" href="terra-mark.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Terra — REALAi Terra VC">
     <meta property="og:title" content="Terra — Living Digital Twin of Earth">
@@ -37,6 +38,22 @@
             0%, 100% { opacity: 0.6; }
             50% { opacity: 1; }
         }
+
+        /* Living Grid (Dec 26, 2026) — pulsating node mesh */
+        .terra-halo { transform-box: fill-box; transform-origin: center; opacity: .14; animation: terraHalo 3.8s ease-in-out infinite; }
+        @keyframes terraHalo { 0%, 100% { transform: scale(.55); opacity: .08; } 50% { transform: scale(1.2); opacity: .30; } }
+        .terra-ring { transform-box: view-box; transform-origin: center; animation: terraSpin 140s linear infinite; }
+        @keyframes terraSpin { to { transform: rotate(360deg); } }
+        .terra-link { stroke-dasharray: 3 7; animation: terraDash 30s linear infinite; transition: opacity .35s ease; }
+        @keyframes terraDash { to { stroke-dashoffset: -200; } }
+        .terra-link.dim { opacity: .12; }
+        .terra-node { cursor: pointer; outline: none; transition: opacity .35s ease; }
+        .terra-node .terra-hit { fill: transparent; }
+        .terra-node.dim { opacity: .15; }
+        .terra-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 1px; fill: #99f6e4; opacity: .8; pointer-events: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .terra-halo, .terra-ring, .terra-link { animation: none !important; }
+        }
     </style>
 
     <style>
@@ -56,7 +73,7 @@
     <nav class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-lg fixed w-full z-50">
         <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center text-xl font-bold">🌍</div>
+                <img src="terra-mark.svg" alt="Terra — living node grid logo" class="w-10 h-10" width="40" height="40">
                 <span class="heading-font text-2xl font-semibold tracking-tighter">TERRA</span>
             </div>
             
@@ -98,8 +115,8 @@
                 </div>
                 
                 <h1 class="heading-font text-7xl md:text-8xl font-semibold tracking-tighter leading-none">
-                    SEE THE<br>INVISIBLE.<br>
-                    <span class="text-teal-400">SECURE THE FUTURE.</span>
+                    THE GRID IS<br>ALIVE.<br>
+                    <span class="text-teal-400">EVERY NODE VERIFIED.</span>
                 </h1>
                 
                 <p class="text-xl text-zinc-400 max-w-lg">
@@ -117,21 +134,18 @@
                 </div>
             </div>
             
-            <!-- Visual Globe -->
+            <!-- Living Grid — interactive Terra node mesh -->
             <div class="relative flex justify-center">
-                <div class="relative w-full max-w-[520px] aspect-square">
-                    <div class="absolute inset-0 bg-gradient-to-br from-teal-500/10 via-cyan-500/10 to-transparent rounded-[4rem] flex items-center justify-center border border-teal-400/20">
-                        <div class="w-80 h-80 rounded-full border-8 border-teal-400/30 relative grid-pulse shadow-2xl shadow-teal-500/50 flex items-center justify-center">
-                            <div class="w-64 h-64 rounded-full bg-gradient-to-br from-zinc-900 to-black border-4 border-teal-300 flex items-center justify-center overflow-hidden">
-                                <div class="text-center">
-                                    <div class="text-6xl mb-2">🌐</div>
-                                    <div class="text-teal-400 text-sm tracking-[4px] font-mono">GRID-PULSE ACTIVE</div>
-                                </div>
-                            </div>
-                            <div class="absolute inset-0 border border-teal-400/40 rounded-full animate-[spin_25s_linear_infinite]"></div>
-                            <div class="absolute inset-8 border border-teal-400/30 rounded-full animate-[spin_40s_linear_infinite_reverse]"></div>
-                        </div>
+                <div class="relative w-full max-w-[560px]">
+                    <div class="relative bg-gradient-to-br from-teal-500/10 via-cyan-500/10 to-transparent rounded-[4rem] border border-teal-400/20 p-4 sm:p-6 shadow-2xl shadow-teal-500/20">
+                        <svg id="terraGrid" viewBox="0 0 600 600" class="w-full h-auto block" role="img" aria-label="Terra living grid — interactive map of verified autonomous nodes"></svg>
+                        <div id="terraTip" class="pointer-events-none absolute z-10 hidden max-w-[240px] rounded-xl border border-teal-400/40 bg-zinc-950/95 px-3 py-2 text-xs leading-snug shadow-xl shadow-black/60"></div>
                     </div>
+                    <div id="terraReadout" class="mt-4 rounded-2xl border border-teal-500/25 bg-zinc-900/80 px-4 py-3 text-center">
+                        <div class="font-mono text-[11px] tracking-[3px] text-teal-400">GRID-PULSE ACTIVE</div>
+                        <div id="terraReadoutText" class="mt-1 text-sm text-zinc-300">The living mesh of Terra — hover or tap any node to identify it.</div>
+                    </div>
+                    <div id="terraLegend" class="mt-3 flex flex-wrap justify-center gap-1.5"></div>
                 </div>
             </div>
         </div>
@@ -140,5 +154,230 @@
     <!-- Additional sections (Trust bar, Quick links, Footer) included in the file -->
 
     <!-- Full code is saved in the repository -->
+    <script>
+    (function () {
+        "use strict";
+        var SVGNS = "http://www.w3.org/2000/svg";
+        var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ====================================================================
+           TERRA NODE TAXONOMY — documented types only.
+           Sources: Terra site pages (technology-and-visualization.html,
+           the-world-of-terra.html, privacy-and-public-nodes.html) and the
+           REALAi Machines infrastructure record (Century Sentinel Beacons /
+           Terra Twin AODT / Orbital AII Network).
+           EXTEND HERE: when the fuller Gemini-sourced node taxonomy lands,
+           add entries to TERRA_NODE_TYPES and instances to TERRA_NODES —
+           the grid, legend, tooltip and readout all render from this data.
+           ==================================================================== */
+        var TERRA_NODE_TYPES = {
+            twin:       { label: "Terra Twin Core — AODT",            color: "#00e5c0", role: "The Autonomy-Oriented Digital Twin of Earth. Movements are validated here before they happen in the physical world." },
+            beacon:     { label: "Sentinel Beacon · Terra Node",      color: "#2dd4bf", role: "Century Sentinel Beacon — fixed mesh infrastructure: satellite SOS, GPS fallback, two-way radio relay, environmental sensing and a charging hub for robots." },
+            receiver:   { label: "TERRA Air Receiver · Passive",      color: "#38bdf8", role: "TERRA Air — a passive, receive-only sensor. It observes RF and acoustic baselines and never transmits, altering nothing it watches." },
+            vehicle:    { label: "Autonomous Vehicle Node",           color: "#22d3ee", role: "A verified autonomous vehicle — an operational node exchanging live state updates across the mesh under RoboSign\u2122 identity." },
+            robot:      { label: "Robot Node",                        color: "#67e8f9", role: "A verified robot — courier, guard and service machines operating as authenticated nodes with publicly observable digital twins." },
+            drone:      { label: "Drone Node",                        color: "#7dd3fc", role: "A verified aerial node — tracked live as it moves across public grids and the Autonomous Zones & Ways." },
+            controller: { label: "Infrastructure Controller",         color: "#5eead4", role: "An operational node coordinating corridors, zones and transfer points — actively exchanging verified state with the mesh." },
+            transfer:   { label: "Multi-Modal Transfer Node",         color: "#a5f3fc", role: "Where autonomous carriers, drones and machine logistics interface — the meeting points between the physical layer and the Geo Layer." },
+            identity:   { label: "Identity Anchor · RoboSign\u2122 / Bio-Sign\u2122", color: "#ffd700", role: "The trust anchor of the grid: RoboSign\u2122 cryptographic machine identity and Bio-Sign\u2122 human identity, verified on the mesh. No anonymous actors." }
+        };
+
+        var TERRA_NODES = [
+            { id: "TWIN",   type: "twin",       x: 300, y: 296 },
+            { id: "IDA-01", type: "identity",   x: 300, y: 158 },
+            { id: "IDA-02", type: "identity",   x: 436, y: 404 },
+            { id: "CSB-01", type: "beacon",     x: 126, y: 124 },
+            { id: "CSB-02", type: "beacon",     x: 474, y: 116 },
+            { id: "CSB-03", type: "beacon",     x: 486, y: 448 },
+            { id: "CSB-04", type: "beacon",     x: 116, y: 462 },
+            { id: "IC-01",  type: "controller", x: 176, y: 292 },
+            { id: "IC-02",  type: "controller", x: 428, y: 262 },
+            { id: "MT-01",  type: "transfer",   x: 296, y: 474 },
+            { id: "MT-02",  type: "transfer",   x: 540, y: 296 },
+            { id: "AIR-01", type: "receiver",   x: 216, y: 192 },
+            { id: "AIR-02", type: "receiver",   x: 392, y: 176 },
+            { id: "AIR-03", type: "receiver",   x: 168, y: 382 },
+            { id: "AV-01",  type: "vehicle",    x: 238, y: 398 },
+            { id: "AV-02",  type: "vehicle",    x: 368, y: 342 },
+            { id: "AV-03",  type: "vehicle",    x: 520, y: 190 },
+            { id: "RB-01",  type: "robot",      x: 452, y: 356 },
+            { id: "RB-02",  type: "robot",      x: 88,  y: 296 },
+            { id: "DR-01",  type: "drone",      x: 258, y: 96 },
+            { id: "DR-02",  type: "drone",      x: 368, y: 500 },
+            { id: "DR-03",  type: "drone",      x: 64,  y: 180 }
+        ];
+
+        var TERRA_LINKS = [
+            ["TWIN","CSB-01"],["TWIN","CSB-02"],["TWIN","CSB-03"],["TWIN","CSB-04"],
+            ["TWIN","IDA-01"],["TWIN","IDA-02"],["TWIN","IC-01"],["TWIN","IC-02"],
+            ["CSB-01","AIR-01"],["CSB-01","DR-03"],["CSB-02","AIR-02"],["CSB-02","AV-03"],
+            ["CSB-03","RB-01"],["CSB-03","DR-02"],["CSB-04","AIR-03"],["CSB-04","MT-01"],
+            ["IC-01","RB-02"],["IC-01","AV-01"],["IC-02","MT-02"],["IC-02","AIR-02"],
+            ["AV-01","MT-01"],["AV-02","RB-01"],["AV-02","IC-02"],["DR-01","IDA-01"],
+            ["DR-01","CSB-02"],["MT-01","DR-02"],["IDA-02","RB-01"],["AIR-01","IC-01"],
+            ["AIR-03","AV-01"],["MT-02","CSB-03"],["DR-03","IC-01"],["AV-03","MT-02"]
+        ];
+
+        /* Links that carry traveling light, and its direction (from -> to). */
+        var TERRA_FLOWS = [
+            ["TWIN","CSB-01"],["TWIN","CSB-02"],["TWIN","CSB-03"],["TWIN","CSB-04"],
+            ["TWIN","IDA-01"],["CSB-02","AV-03"],["IC-02","MT-02"],["CSB-03","RB-01"],
+            ["AV-01","MT-01"],["DR-01","IDA-01"]
+        ];
+
+        var svg = document.getElementById("terraGrid");
+        if (!svg) return;
+        var tip = document.getElementById("terraTip");
+        var readout = document.getElementById("terraReadoutText");
+        var legend = document.getElementById("terraLegend");
+        var byId = {};
+        TERRA_NODES.forEach(function (n) { byId[n.id] = n; });
+
+        function el(name, attrs) {
+            var e = document.createElementNS(SVGNS, name);
+            for (var k in attrs) e.setAttribute(k, attrs[k]);
+            return e;
+        }
+
+        /* --- backdrop: graticule rings + slowly turning dashed orbit --- */
+        var bg = el("g", {});
+        [88, 168, 248].forEach(function (r) {
+            bg.appendChild(el("circle", { cx: 300, cy: 296, r: r, fill: "none", stroke: "#00e5c0", "stroke-opacity": 0.08, "stroke-width": 1 }));
+        });
+        bg.appendChild(el("ellipse", { cx: 300, cy: 296, rx: 118, ry: 248, fill: "none", stroke: "#00e5c0", "stroke-opacity": 0.06, "stroke-width": 1 }));
+        bg.appendChild(el("ellipse", { cx: 300, cy: 296, rx: 248, ry: 118, fill: "none", stroke: "#00e5c0", "stroke-opacity": 0.06, "stroke-width": 1 }));
+        var ring = el("circle", { cx: 300, cy: 296, r: 272, fill: "none", stroke: "#2dd4bf", "stroke-opacity": 0.28, "stroke-width": 1.2, "stroke-dasharray": "4 10", "class": "terra-ring" });
+        bg.appendChild(ring);
+        svg.appendChild(bg);
+
+        /* --- links --- */
+        var linkEls = [];
+        TERRA_LINKS.forEach(function (pair) {
+            var a = byId[pair[0]], b = byId[pair[1]];
+            var ln = el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#00e5c0", "stroke-opacity": 0.22, "stroke-width": 1.1, "class": "terra-link" });
+            ln.dataset.a = pair[0]; ln.dataset.b = pair[1];
+            svg.appendChild(ln); linkEls.push(ln);
+        });
+
+        /* --- traveling light (SMIL animateMotion — no JS loop, no library) --- */
+        if (!REDUCED) {
+            TERRA_FLOWS.forEach(function (pair, i) {
+                var a = byId[pair[0]], b = byId[pair[1]];
+                var len = Math.hypot(b.x - a.x, b.y - a.y);
+                var dur = Math.max(3, Math.min(7, len / 55));
+                var p = el("path", { d: "M" + a.x + " " + a.y + " L" + b.x + " " + b.y, fill: "none", stroke: "none" });
+                var dot = el("circle", { r: 3, fill: "#a5f3fc", opacity: 0.95 });
+                var am = el("animateMotion", { dur: dur.toFixed(2) + "s", begin: (-i * 0.9) + "s", repeatCount: "indefinite" });
+                var mp = el("mpath", {});
+                mp.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#" + "terra-flow-" + i);
+                p.id = "terra-flow-" + i;
+                am.appendChild(mp); dot.appendChild(am);
+                svg.appendChild(p); svg.appendChild(dot);
+            });
+        }
+
+        /* --- node glyphs, one shape per documented type --- */
+        function glyph(type, color) {
+            var g = el("g", {});
+            if (type === "twin") {
+                g.appendChild(el("circle", { r: 17, fill: "none", stroke: color, "stroke-width": 2 }));
+                g.appendChild(el("circle", { r: 8, fill: color }));
+            } else if (type === "beacon") {
+                g.appendChild(el("polygon", { points: "0,-12 9,0 0,12 -9,0", fill: color }));
+            } else if (type === "receiver") {
+                g.appendChild(el("polygon", { points: "0,-9 9,8 -9,8", fill: color }));
+                g.appendChild(el("line", { x1: 0, y1: -9, x2: 0, y2: -16, stroke: color, "stroke-width": 2 }));
+                g.appendChild(el("circle", { cy: -18, r: 2.2, fill: color }));
+            } else if (type === "vehicle") {
+                g.appendChild(el("circle", { r: 8, fill: color }));
+            } else if (type === "robot") {
+                g.appendChild(el("rect", { x: -7.5, y: -7.5, width: 15, height: 15, rx: 3.5, fill: color }));
+            } else if (type === "drone") {
+                [[-7, -7], [7, -7], [-7, 7], [7, 7]].forEach(function (o) {
+                    g.appendChild(el("circle", { cx: o[0], cy: o[1], r: 2.8, fill: color }));
+                });
+                g.appendChild(el("circle", { r: 3.2, fill: color }));
+            } else if (type === "controller") {
+                var pts = [];
+                for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i - Math.PI / 2; pts.push((10.5 * Math.cos(a)).toFixed(1) + "," + (10.5 * Math.sin(a)).toFixed(1)); }
+                g.appendChild(el("polygon", { points: pts.join(" "), fill: color }));
+            } else if (type === "transfer") {
+                g.appendChild(el("circle", { r: 9.5, fill: "none", stroke: color, "stroke-width": 2.4 }));
+                g.appendChild(el("circle", { r: 3.6, fill: color }));
+            } else if (type === "identity") {
+                g.appendChild(el("circle", { r: 9.5, fill: "none", stroke: color, "stroke-width": 2.6 }));
+                g.appendChild(el("circle", { r: 2.8, fill: color }));
+            }
+            return g;
+        }
+
+        /* --- nodes --- */
+        var nodeEls = {};
+        TERRA_NODES.forEach(function (n, idx) {
+            var t = TERRA_NODE_TYPES[n.type];
+            var g = el("g", { "class": "terra-node", transform: "translate(" + n.x + " " + n.y + ")", tabindex: 0, role: "button", "aria-label": n.id + " — " + t.label });
+            g.dataset.id = n.id; g.dataset.type = n.type;
+            var halo = el("circle", { r: n.type === "twin" ? 26 : 17, fill: t.color, "class": "terra-halo" });
+            halo.style.animationDelay = (idx * 0.37) + "s";
+            g.appendChild(halo);
+            g.appendChild(glyph(n.type, t.color));
+            g.appendChild(el("circle", { r: 21, "class": "terra-hit" }));
+            var tx = el("text", { y: 30, "text-anchor": "middle", "class": "terra-label" });
+            tx.textContent = n.id;
+            g.appendChild(tx);
+            svg.appendChild(g);
+            nodeEls[n.id] = g;
+
+            function show() {
+                readout.innerHTML = "<span style='color:" + t.color + ";font-weight:600'>" + n.id + " · " + t.label + "</span><br>" + t.role;
+                if (tip) {
+                    var panel = svg.parentElement.getBoundingClientRect();
+                    var r = g.getBoundingClientRect();
+                    tip.innerHTML = "<span style='color:" + t.color + ";font-weight:600'>" + n.id + "</span> — " + t.label;
+                    tip.classList.remove("hidden");
+                    var x = r.left - panel.left + r.width / 2 + 14;
+                    var y = r.top - panel.top - 10;
+                    x = Math.min(x, panel.width - 250); if (x < 4) x = 4;
+                    tip.style.left = x + "px"; tip.style.top = y + "px";
+                }
+            }
+            function hide() { if (tip) tip.classList.add("hidden"); }
+            g.addEventListener("mouseenter", show);
+            g.addEventListener("mouseleave", hide);
+            g.addEventListener("click", show);
+            g.addEventListener("focus", show);
+            g.addEventListener("blur", hide);
+        });
+
+        /* --- legend: tap a type to isolate it on the grid --- */
+        var activeType = null;
+        Object.keys(TERRA_NODE_TYPES).forEach(function (key) {
+            var t = TERRA_NODE_TYPES[key];
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:border-teal-400/60 hover:text-white";
+            b.innerHTML = "<span style='background:" + t.color + "' class='inline-block w-2 h-2 rounded-full'></span>" + t.label.split("·")[0].split("—")[0].trim();
+            b.setAttribute("aria-pressed", "false");
+            b.addEventListener("click", function () {
+                activeType = (activeType === key) ? null : key;
+                legend.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); x.style.borderColor = ""; });
+                TERRA_NODES.forEach(function (n) {
+                    nodeEls[n.id].classList.toggle("dim", !!activeType && n.type !== activeType);
+                });
+                linkEls.forEach(function (ln) {
+                    var on = !activeType || byId[ln.dataset.a].type === activeType || byId[ln.dataset.b].type === activeType;
+                    ln.classList.toggle("dim", !on);
+                });
+                if (activeType) {
+                    b.setAttribute("aria-pressed", "true"); b.style.borderColor = t.color;
+                    readout.innerHTML = "<span style='color:" + t.color + ";font-weight:600'>" + t.label + "</span><br>" + t.role;
+                } else {
+                    readout.textContent = "The living mesh of Terra — hover or tap any node to identify it.";
+                }
+            });
+            legend.appendChild(b);
+        });
+    })();
+    </script>
 </body>
 </html>
